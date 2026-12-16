@@ -1,0 +1,17 @@
+{% extends 'baza.html' %}
+{% load static %}
+
+{% block title %}Despre Noi{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Echipa Noastră</h2>
+    <p>Suntem o echipă de rideri pasionați gata să îți oferim cele mai bune recomandări pentru aventura ta pe pârtie.</p>
+    <img src="{% static 'imagini/despre.jpg' %}" alt="Echipa Snowboard" class="img-snowboard">
+</section>
+
+<section>
+    <h2>Misiunea Noastră</h2>
+    <p>Să livrăm echipamente de snowboard de top, testate pe munte, la cele mai accesibile prețuri.</p>
+</section>
+{% endblock %}

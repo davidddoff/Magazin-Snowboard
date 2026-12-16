@@ -1,0 +1,86 @@
+{% extends 'baza.html' %}
+
+{% block title %}Jurnal Log{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Jurnal Accesări Server</h1>
+
+    {% if mesaje_eroare %}
+        {% for err in mesaje_eroare %}
+            <p class="badge badge-error" style="margin-bottom: 12px; display: block;">⚠️ {{ err }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div style="margin: 20px 0;">
+        <h2>Parametri Cerere</h2>
+        <p>Pagina a primit <b>{{ nr_parametri }}</b> parametri: <span class="badge">{{ nume_parametri }}</span></p>
+    </div>
+
+    {% if mod_accesari == 'nr' %}
+        <div style="margin: 20px 0;">
+            <h2>Număr Accesări</h2>
+            <p>Total accesări în sesiunea curentă: <b>{{ total_accesari }}</b></p>
+        </div>
+    {% elif mod_accesari == 'detalii' %}
+        <div style="margin: 20px 0;">
+            <h2>Detalii Accesări</h2>
+            <ul>
+                {% for acc in lista %}
+                    <li style="margin-bottom: 6px;">ID: <b>{{ acc.id }}</b> | Data/Ora: {{ acc.calculeaza_data }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if show_tabel %}
+        <h2>Tabel Accesări</h2>
+        <table>
+            <thead>
+                <tr>
+                    {% for col in cols %}
+                        <th>{{ col|upper }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for rand in randuri_tabel %}
+                    <tr>
+                        {% for celula in rand %}
+                            <td>{{ celula }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <h2>Lista Accesări</h2>
+        <ul>
+            {% for acc in lista %}
+                <li style="margin-bottom: 8px;">
+                    <a href="{% url 'detalii_accesare' acc.id %}" style="color: var(--primary); font-weight: 600; text-decoration: none;">
+                        Accesarea #{{ acc.id }}
+                    </a> 
+                    — <code>{{ acc.pagina }}</code> (IP: {{ acc.ip_client }}) - {{ acc.calculeaza_data }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if pagina_min and pagina_max %}
+        <div style="margin-top: 32px; border-top: 2px dashed var(--border-color); padding-top: 20px;">
+            <h3>Statistici Trafic</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <small>Cea mai puțin accesată pagină</small>
+                    <strong>{{ pagina_min }} ({{ min_hits }} vizite)</strong>
+                </div>
+                <div class="stat-card">
+                    <small>Cea mai mult accesată pagină</small>
+                    <strong>{{ pagina_max }} ({{ max_hits }} vizite)</strong>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

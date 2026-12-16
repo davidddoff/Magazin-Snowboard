@@ -1,0 +1,119 @@
+{% extends 'baza.html' %}
+
+{% block title %}Verificare Permisiuni - Magazin Snowboard{% endblock %}
+
+{% block content %}
+<style>
+    .permisiuni-container {
+        max-width: 750px;
+        margin: 2.5rem auto;
+        padding: 2rem;
+        background-color: var(--bg-card, #ffffff);
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-top: 4px solid #0284c7;
+    }
+
+    .permisiuni-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .permisiuni-header i {
+        font-size: 1.75rem;
+        color: #0284c7;
+    }
+
+    .permisiuni-header h2 {
+        margin: 0;
+        font-size: 1.4rem;
+    }
+
+    .user-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background-color: #e0f2fe;
+        color: #0369a1;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .permisiuni-lista {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .permisiune-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        font-weight: 500;
+        border-left: 5px solid;
+    }
+
+    .permisiune-ok {
+        background-color: #f0fdf4;
+        color: #166534;
+        border-left-color: #16a34a;
+    }
+
+    .permisiune-lipsa {
+        background-color: #fef2f2;
+        color: #991b1b;
+        border-left-color: #dc2626;
+    }
+
+    .permisiuni-debug {
+        margin-top: 1.75rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #cbd5e1;
+        font-size: 0.88rem;
+        opacity: 0.85;
+    }
+</style>
+
+<section class="permisiuni-container">
+    <div class="permisiuni-header">
+        <i class="fas fa-user-shield"></i>
+        <h2>Status Permisiuni Utilizator</h2>
+    </div>
+
+    <div class="user-badge">
+        <i class="fas fa-user"></i>
+        Utilizator curent: {{ request.user.username|default:"Nelogat" }}
+    </div>
+
+    <ul class="permisiuni-lista">
+        {% for item in rezultate_permisiuni %}
+            {% if item.ok %}
+                <li class="permisiune-card permisiune-ok">
+                    <i class="fas fa-check-circle"></i>
+                    <span>{{ item.text }}</span>
+                </li>
+            {% else %}
+                <li class="permisiune-card permisiune-lipsa">
+                    <i class="fas fa-times-circle"></i>
+                    <span>{{ item.text }}</span>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+    <div class="permisiuni-debug">
+        <strong>Permisiuni active (proprii + grup):</strong>
+        <code>{{ toate_permisiunile }}</code>
+    </div>
+</section>
+{% endblock %}

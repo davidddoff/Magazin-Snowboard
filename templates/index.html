@@ -1,0 +1,24 @@
+{% extends 'baza.html' %}
+{% load static %}
+
+{% block title %}Acasă - Snowboard Shop{% endblock %}
+
+{% block content %}
+<section id="descriere">
+    <h2>Bine ai venit la SnowBoard Experience!</h2>
+    <p>{{ descriere }}</p>
+    <img src="{% static 'imagini/snowboard1.jpg' %}" alt="Snowboard" class="img-snowboard">
+</section>
+
+<section id="promotii">
+    <h2>🔥 Promoțiile Sezonului</h2>
+    <p>Reduceri de până la <b>30%</b> la toate plăcile din gama All-Mountain și Freeride!</p>
+</section>
+
+<section id="orar">
+    <h2>🕒 Orar de Lucru</h2>
+    <p><b>Luni - Vineri:</b> 09:00 - 18:00</p>
+    <p><b>Sâmbătă:</b> 10:00 - 14:00</p>
+    <p><b>Duminică:</b> Închis</p>
+</section>
+{% endblock %}

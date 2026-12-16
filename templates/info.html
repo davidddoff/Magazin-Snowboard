@@ -1,0 +1,15 @@
+{% extends 'baza.html' %}
+
+{% block title %}Informații Server{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Informații despre server</h1>
+    <p>Statut sistem: <span class="badge">Funcțional</span></p>
+    
+    <div style="margin-top: 24px;">
+        <h2>Data și Ora Serverului</h2>
+        <p style="font-size: 1.3rem; font-weight: 600; color: var(--primary);">{{ data_formatata }}</p>
+    </div>
+</section>
+{% endblock %}

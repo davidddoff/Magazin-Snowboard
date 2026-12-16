@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SnowBoard Experience{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <a href="{% url 'index' %}" class="logo">
+                🏂 SnowBoard <span>Experience</span>
+            </a>
+            <span class="badge">IP Server Logat</span>
+        </div>
+        <nav>
+            <div class="nav-container">
+                <ul>
+                    <li>
+                        <a href="{% url 'index' %}">Acasă ▾</a>
+                        <ul>
+                            <li><a href="{% url 'index' %}#descriere">Descriere</a></li>
+                            <li><a href="{% url 'index' %}#promotii">Promoții</a></li>
+                            <li><a href="{% url 'index' %}#orar">Orar de lucru</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="{% url 'despre' %}">Despre</a></li>
+                    <li><a href="{% url 'istoric' %}">Istoric</a></li>
+                    <li><a href="{% url 'produse' %}">Produse</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li><a href="{% url 'cos_virtual' %}">Coș Virtual</a></li>
+                    <li><a href="{% url 'info' %}">Info Server</a></li>
+                    <li><a href="{% url 'log' %}">Jurnal Log</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>{{ firma.nume }}</h4>
+                <p>Echipamente profesionale de snowboard pentru pasionații muntelui.</p>
+                <p>Fondat în <b>{{ firma.an_infiintare }}</b></p>
+            </div>
+            <div class="footer-col">
+                <h4>Informații Contact</h4>
+                <p>📍 {{ firma.adresa }}</p>
+                <p>📞 {{ firma.telefon }}</p>
+            </div>
+            <div class="footer-col">
+                <h4>Garanții Client</h4>
+                <p>🛡️ Garanție produse: <b>{{ firma.garantie_ani }} ani</b></p>
+                <p>🔄 Perioadă retur: <b>{{ firma.retur_zile }} zile</b></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 {{ firma.nume }} | Conectat ca IP: <b>{{ request.client_ip }}</b></p>
+        </div>
+    </footer>
+</body>
+</html>
