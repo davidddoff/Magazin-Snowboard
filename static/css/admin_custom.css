@@ -1,0 +1,60 @@
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+    --body-bg: #0f172a;
+    --body-fg: #e2e8f0;
+    --header-bg: #0c4a6e;
+    --breadcrumbs-bg: #0369a1;
+    --breadcrumbs-fg: #e0f2fe;
+    --darkened-bg: #1e293b;
+    --selected-row: #1d4ed8;
+    --selected-bg: #1e3a5f;
+}
+
+body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+#header {
+    background-color: #0c4a6e;
+}
+
+#site-name a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#site-name img {
+    height: 32px;
+    width: auto;
+    border-radius: 4px;
+}
+
+div.breadcrumbs {
+    background-color: #0369a1;
+    color: #f8fafc;
+}
+
+#nav-sidebar,
+#nav-sidebar .module,
+.module,
+#changelist-filter {
+    background-color: #1e293b;
+}
+
+#nav-sidebar .current-model {
+    background-color: #1e3a5f;
+}
+
+#result_list tr.selected,
+#result_list tr.selected td,
+#result_list tr.selected th {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+#result_list tr.selected a {
+    color: #fef08a;
+}

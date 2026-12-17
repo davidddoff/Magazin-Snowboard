@@ -1,0 +1,83 @@
+{% extends 'magazinSnowboardStart/baza.html' %}
+
+{% block content %}
+<style>
+    .categorie-bloc {
+        margin: 20px 0;
+        padding: 18px;
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 2px solid #0284c7;
+        border-radius: 10px;
+    }
+    .categorie-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .categorie-header a {
+        color: #0c4a6e;
+        text-decoration: none;
+    }
+    .categorie-contor {
+        background-color: #0369a1;
+        color: #ffffff;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+    }
+    .categorie-lista {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+    }
+    .categorie-lista li {
+        padding: 10px 12px;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+    }
+    .categorie-lista a {
+        color: #0284c7;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+
+<h1>Produse pe categorii</h1>
+<p><a href="{% url 'produse' %}">&larr; Înapoi la toate produsele</a></p>
+
+{% for item in categorii_cu_produse %}
+    <div class="categorie-bloc">
+        <div class="categorie-header">
+            <h2>
+                <a href="{% url 'produse_categorie' item.categorie.id %}">{{ item.categorie }}</a>
+            </h2>
+            <span class="categorie-contor">{{ item.produse|length }} produse</span>
+        </div>
+
+        {% if item.categorie.descriere %}
+            <p>{{ item.categorie.descriere }}</p>
+        {% endif %}
+
+        <ul class="categorie-lista">
+            {% for produs in item.produse %}
+                <li>
+                    <a href="{% url 'detaliu_produs' produs.id %}">{{ produs.nume }}</a>
+                    <div>{{ produs.pret }} RON — {{ produs.brand }}</div>
+                </li>
+            {% empty %}
+                <li>Nu există produse în această categorie.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% empty %}
+    <p>Nu există categorii disponibile momentan.</p>
+{% endfor %}
+{% endblock %}

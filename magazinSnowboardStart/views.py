@@ -63,22 +63,22 @@ def index(request):
 def index(request):
     accesare = Accesare(request)
     print(accesare)
-    return render(request, 'index.html', {'descriere': DESCRIERE_PROIECT})
+    return render(request, 'magazinSnowboardStart/index.html', {'descriere': DESCRIERE_PROIECT})
 
 def despre(request):
     accesare = Accesare(request)
     print(accesare)
-    return render(request, 'despre.html')
+    return render(request, 'magazinSnowboardStart/despre.html')
 
 def in_lucru(request):
     accesare = Accesare(request)
     print(accesare)
-    return render(request, 'in_lucru.html')
+    return render(request, 'magazinSnowboardStart/in_lucru.html')
 
 def istoric(request):
     accesare = Accesare(request)
     print(accesare)
-    return render(request, 'in_lucru.html')
+    return render(request, 'magazinSnowboardStart/in_lucru.html')
 
 def info(request):
     accesare = Accesare(request)
@@ -87,7 +87,7 @@ def info(request):
     param_data = request.GET.get('data', '')
     data_formatata = accesare.calculeaza_data(param_data)
     
-    return render(request, 'info.html', {'data_formatata': data_formatata})
+    return render(request, 'magazinSnowboardStart/info.html', {'data_formatata': data_formatata})
 
 
 
@@ -189,7 +189,7 @@ def log_view(request):
         'max_hits': frecvente[pagina_max] if pagina_max else 0,
     }
 
-    return render(request, 'log.html', context)
+    return render(request, 'magazinSnowboardStart/log.html', context)
 
 
 def detalii_accesare(request, id_accesare):
@@ -283,7 +283,7 @@ def verificare_permisiuni(request):
         'rezultate_permisiuni': rezultate,
         'toate_permisiunile': request.user.get_all_permissions() if request.user.is_authenticated else [],
     }
-    return render(request, 'verificare_permisiuni.html', context)
+    return render(request, 'magazinSnowboardStart/verificare_permisiuni.html', context)
 
 
 
@@ -300,7 +300,7 @@ logger = logging.getLogger(__name__)
 
 def pdf_generare(request):
     try:
-        cod_html = render_to_string("template.html", {"mesaj": "Buna ziua"})
+        cod_html = render_to_string("magazinSnowboardStart/template.html", {"mesaj": "Buna ziua"})
         html = HTML(string=cod_html)
         print(cod_html)
 
@@ -313,3 +313,160 @@ def pdf_generare(request):
         logger.error("Eroare")
         return HttpResponse(f"Eroare la generarea PDF-ului: {e}", status=500)
 
+
+
+
+
+
+
+
+
+
+
+
+
+#LAB 4 TASK 2
+
+
+from .models import Produs
+
+def lista_produse(request):
+    produse = Produs.objects.select_related('categorie', 'brand').all()
+    return render(request, 'magazinSnowboardStart/produse.html', {'produse': produse})
+
+
+
+
+
+from django.shortcuts import get_object_or_404, render
+from .models import Produs
+
+def detaliu_produs(request, id):
+    produs = get_object_or_404(
+        Produs.objects.select_related('brand', 'categorie', 'raion').prefetch_related('servicii'),
+        id=id
+    )
+    return render(request, 'magazinSnowboardStart/detaliu_produs.html', {'produs': produs})
+
+
+
+
+
+
+
+from .models import Produs, ServiciuAditional
+
+
+from django.core.paginator import Paginator
+
+
+
+def lista_produse(request):
+    produse = Produs.objects.select_related('categorie', 'brand').all()
+
+    sort = request.GET.get('sort', '')
+    doar_stoc = request.GET.get('stoc', '')
+    serviciu_id = request.GET.get('serviciu', '')
+
+    serviciu_selectat = None
+    if serviciu_id.isdigit():
+        serviciu_selectat = int(serviciu_id)
+        produse = produse.filter(servicii__id=serviciu_selectat).distinct()
+
+    if doar_stoc == '1':
+        produse = produse.filter(stoc__gt=0)
+
+    if sort == 'a':
+        produse = produse.order_by('pret')
+    elif sort == 'd':
+        produse = produse.order_by('-pret')
+    else:
+        produse = produse.order_by('id')
+
+    paginator = Paginator(produse, 5)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    params = request.GET.copy()
+    params.pop('page', None)
+    query_string = params.urlencode()
+
+    servicii = ServiciuAditional.objects.all()
+
+    context = {
+        'produse': page_obj,
+        'query_string': query_string,
+        'servicii': servicii,
+        'sort': sort,
+        'doar_stoc': doar_stoc,
+        'serviciu_selectat': serviciu_selectat,
+    }
+    return render(request, 'magazinSnowboardStart/produse.html', context)
+
+
+from .models import Categorie, Produs, ServiciuAditional
+
+
+def lista_categorii(request):
+    categorii = Categorie.objects.all().order_by('id')
+    produse = Produs.objects.select_related('categorie', 'brand').all()
+
+    grupate = {c.id: [] for c in categorii}
+    for produs in produse:
+        if produs.categorie_id in grupate:
+            grupate[produs.categorie_id].append(produs)
+
+    categorii_cu_produse = [
+        {'categorie': c, 'produse': grupate[c.id]}
+        for c in categorii
+    ]
+    return render(
+        request,
+        'magazinSnowboardStart/categorii.html',
+        {'categorii_cu_produse': categorii_cu_produse},
+    )
+
+
+def produse_categorie(request, id):
+    categorie = get_object_or_404(Categorie, id=id)
+    produse = Produs.objects.select_related('categorie', 'brand').filter(categorie=categorie)
+
+    sort = request.GET.get('sort', '')
+    doar_stoc = request.GET.get('stoc', '')
+    serviciu_id = request.GET.get('serviciu', '')
+
+    serviciu_selectat = None
+    if serviciu_id.isdigit():
+        serviciu_selectat = int(serviciu_id)
+        produse = produse.filter(servicii__id=serviciu_selectat).distinct()
+
+    if doar_stoc == '1':
+        produse = produse.filter(stoc__gt=0)
+
+    if sort == 'a':
+        produse = produse.order_by('pret')
+    elif sort == 'd':
+        produse = produse.order_by('-pret')
+    else:
+        produse = produse.order_by('id')
+
+    paginator = Paginator(produse, 5)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    params = request.GET.copy()
+    params.pop('page', None)
+    query_string = params.urlencode()
+
+    servicii = ServiciuAditional.objects.all()
+
+    context = {
+        'produse': page_obj,
+        'query_string': query_string,
+        'servicii': servicii,
+        'sort': sort,
+        'doar_stoc': doar_stoc,
+        'serviciu_selectat': serviciu_selectat,
+        'categorie_curenta': categorie,
+    }
+    return render(request, 'magazinSnowboardStart/produse.html', context)

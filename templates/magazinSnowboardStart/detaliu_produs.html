@@ -1,0 +1,91 @@
+{% extends 'magazinSnowboardStart/baza.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .detaliu-container {
+        max-width: 850px;
+        margin: 20px auto;
+        padding: 24px;
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 2px solid #0284c7;
+        border-radius: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+    .detaliu-imagine {
+        flex: 1 1 300px;
+    }
+    .detaliu-imagine img {
+        width: 100%;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+    .detaliu-info {
+        flex: 1 1 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .detaliu-pret {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #0c4a6e;
+    }
+    .detaliu-badge {
+        display: inline-block;
+        align-self: flex-start;
+        background-color: #0369a1;
+        color: #ffffff;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+    }
+    .link-inapoi {
+        display: inline-block;
+        margin-top: 16px;
+        color: #0284c7;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+
+<div class="detaliu-container">
+    <div class="detaliu-imagine">
+        {% if produs.imagine %}
+            <img src="{{ produs.imagine.url }}" alt="{{ produs.nume }}">
+        {% else %}
+            <img src="{% static 'imagini/imagine_indisponibila.svg' %}" alt="Imagine indisponibilă">
+        {% endif %}
+    </div>
+
+    <div class="detaliu-info">
+        <h1>{{ produs.nume }}</h1>
+        <span class="detaliu-badge">{{ produs.categorie }}</span>
+        <p class="detaliu-pret">{{ produs.pret }} RON</p>
+        <p><strong>Brand:</strong> {{ produs.brand }} ({{ produs.brand.tara_origine }})</p>
+        <p><strong>Stoc:</strong> {{ produs.stoc }} buc.</p>
+        <p><strong>Status:</strong> {% if produs.este_activ %}Activ{% else %}Indisponibil{% endif %}</p>
+        <p><strong>Adăugat la:</strong> {{ produs.data_adaugare|date:"d.m.Y" }}</p>
+        {% if produs.raion %}
+            <p><strong>Raion:</strong> {{ produs.raion }}</p>
+        {% endif %}
+        {% if produs.descriere %}
+            <p><strong>Descriere:</strong> {{ produs.descriere }}</p>
+        {% endif %}
+        <div>
+            <strong>Servicii adiționale:</strong>
+            <ul>
+                {% for serviciu in produs.servicii.all %}
+                    <li>{{ serviciu }}</li>
+                {% empty %}
+                    <li>Niciun serviciu adițional asociat.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <a class="link-inapoi" href="{% url 'produse' %}">&larr; Înapoi la produse</a>
+    </div>
+</div>
+{% endblock %}

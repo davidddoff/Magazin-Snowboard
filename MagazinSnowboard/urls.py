@@ -25,7 +25,6 @@ urlpatterns = [
     path('info/', views.info, name='info'),
     path('despre/', views.despre, name='despre'),
     path('istoric/', views.istoric, name='istoric'),
-    path('produse/', views.in_lucru, name='produse'),
     path('contact/', views.in_lucru, name='contact'),
     path('cos_virtual/', views.in_lucru, name='cos_virtual'),
     path('log/', views.log_view, name='log'),
@@ -33,4 +32,42 @@ urlpatterns = [
     path('test-email/', views.trimite_email_test, name='test_email'),
     path('verificare-permisiuni/', views.verificare_permisiuni, name='verificare_permisiuni'),
     path('pdf_generare/', views.pdf_generare, name='pdf_generare'),
+    path('produse/', views.lista_produse, name='produse'),
+    path('produse/<int:id>/', views.detaliu_produs, name='detaliu_produs'),
+    path('categorii/', views.lista_categorii, name='categorii'),
+    path('categorii/<int:id>/', views.produse_categorie, name='produse_categorie'),
+
+
 ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from django.conf import settings
+from django.conf.urls.static import static
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
