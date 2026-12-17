@@ -1,0 +1,21 @@
+{
+    "nume": "Dda",
+    "prenume": "Aaaaa",
+    "cnp": "5070107849432",
+    "email": "da@gmail.com",
+    "telefon": "+40711111111",
+    "tip_mesaj": "cerere",
+    "departament": "administratie",
+    "subiect": "DA",
+    "minim_zile_asteptare": 4,
+    "imagine_1": null,
+    "imagine_2": null,
+    "imagine_3": null,
+    "acord_gdpr": true,
+    "cod_cerere": "3389-WCE-dn06-0",
+    "varsta": "19 ani și 11 luni",
+    "mesaj": "<p>da da da da da</p><p>Dda</p>",
+    "urgent": true,
+    "ip": "127.0.0.1",
+    "data_ora_sosire": "2026-12-17 04:00:36"
+}

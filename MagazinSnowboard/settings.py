@@ -172,3 +172,10 @@ DEFAULT_FROM_EMAIL = 'Magazin Snowboard <shop.snowboard.prjct@gmail.com>'
 ADMINS = [
     ('Admin Magazin', 'shop.snowboard.prjct@gmail.com'),
 ]
+
+
+
+
+from django.contrib.messages import constants as message_constants
+
+MESSAGE_LEVEL = message_constants.DEBUG

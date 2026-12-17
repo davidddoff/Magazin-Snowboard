@@ -1,0 +1,156 @@
+{% extends 'magazinSnowboardStart/baza.html' %}
+
+{% block content %}
+<style>
+    .produs-form-container {
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 24px;
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 2px solid #0284c7;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .produs-model-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 16px;
+    }
+    .pmf-camp {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .pmf-camp label {
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+    .pmf-camp input[type="text"],
+    .pmf-camp input[type="number"],
+    .pmf-camp select,
+    .pmf-camp textarea {
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #94a3b8;
+        font-size: 0.95rem;
+    }
+    .pmf-camp ul {
+        list-style: none;
+        padding: 0;
+        margin: 2px 0 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .pmf-help {
+        font-size: 0.8rem;
+        color: #475569;
+    }
+    .pmf-eroare {
+        color: #dc2626;
+        font-size: 0.84rem;
+        font-weight: 600;
+        margin: 2px 0 0 0;
+    }
+    .pmf-nonfield {
+        background-color: #fef2f2;
+        border: 1px solid #fca5a5;
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #b91c1c;
+        font-weight: 600;
+    }
+    .pmf-preview {
+        background-color: #e0f2fe;
+        color: #0c4a6e;
+        border: 1px solid #38bdf8;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-weight: 700;
+    }
+    .pmf-actiuni {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 6px;
+    }
+    .pmf-submit {
+        background-color: #0284c7;
+        color: #ffffff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .pmf-inapoi {
+        color: #0369a1;
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="produs-form-container">
+    <h1>Adaugă produs nou</h1>
+    <p>Prețul final se calculează automat din prețul de achiziție și adaosul comercial.</p>
+
+    <form method="post" enctype="multipart/form-data" class="produs-model-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="pmf-nonfield">
+                {% for err in form.non_field_errors %}
+                    <p style="margin: 0;">{{ err }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="pmf-camp">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                    <span class="pmf-help">{{ field.help_text }}</span>
+                {% endif %}
+                {% for err in field.errors %}
+                    <p class="pmf-eroare">{{ err }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="pmf-preview" id="pret-preview">
+            Preț final estimat: completează prețul de achiziție și adaosul.
+        </div>
+
+        <div class="pmf-actiuni">
+            <button type="submit" class="pmf-submit">Salvează produsul</button>
+            <a href="{% url 'produse' %}" class="pmf-inapoi">&larr; Înapoi la produse</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const pretInp = document.getElementById('id_pret_achizitie');
+    const adaosInp = document.getElementById('id_adaos_procentual');
+    const preview = document.getElementById('pret-preview');
+
+    function actualizeazaPret() {
+        const pret = parseFloat(pretInp.value);
+        const adaos = parseFloat(adaosInp.value);
+        if (!Number.isNaN(pret) && !Number.isNaN(adaos) && pret > 0) {
+            const final = pret * (1 + adaos / 100);
+            preview.textContent = `Preț final estimat: ${final.toFixed(2)} RON`;
+        } else {
+            preview.textContent = 'Preț final estimat: completează prețul de achiziție și adaosul.';
+        }
+    }
+
+    pretInp.addEventListener('input', actualizeazaPret);
+    adaosInp.addEventListener('input', actualizeazaPret);
+    actualizeazaPret();
+});
+</script>
+{% endblock %}

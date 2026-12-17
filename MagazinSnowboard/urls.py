@@ -25,7 +25,7 @@ urlpatterns = [
     path('info/', views.info, name='info'),
     path('despre/', views.despre, name='despre'),
     path('istoric/', views.istoric, name='istoric'),
-    path('contact/', views.in_lucru, name='contact'),
+    path('contact/', views.contact, name='contact'),
     path('cos_virtual/', views.in_lucru, name='cos_virtual'),
     path('log/', views.log_view, name='log'),
     re_path(r'^accesare(?P<id_accesare>\d+)/?$', views.detalii_accesare, name='detalii_accesare'),
@@ -36,6 +36,14 @@ urlpatterns = [
     path('produse/<int:id>/', views.detaliu_produs, name='detaliu_produs'),
     path('categorii/', views.lista_categorii, name='categorii'),
     path('categorii/<int:id>/', views.produse_categorie, name='produse_categorie'),
+    path('mesaje/', views.mesaje, name='mesaje'),
+    path('mesaje/<slug:departament>/<int:an>/', views.mesaje, name='mesaje_an'),
+    path('mesaje/<slug:departament>/<int:an>/<int:luna>/', views.mesaje, name='mesaje_luna'),
+    path('mesaje/<slug:departament>/<int:an>/<int:luna>/<int:zi>/', views.mesaje, name='mesaje_zi'),
+    path('produse/adauga/', views.adauga_produs, name='adauga_produs'),
+
+
+
 
 
 ]

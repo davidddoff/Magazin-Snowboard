@@ -1,0 +1,362 @@
+{% extends 'magazinSnowboardStart/baza.html' %}
+
+{% block content %}
+<style>
+    .contact-container {
+        max-width: 780px;
+        margin: 24px auto;
+        padding: 24px;
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 2px solid #0284c7;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 16px;
+    }
+    .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    @media (max-width: 640px) {
+        .form-row-2 {
+            grid-template-columns: 1fr;
+        }
+    }
+    .form-camp {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .form-camp label {
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+    .form-camp input[type="text"],
+    .form-camp input[type="email"],
+    .form-camp input[type="date"],
+    .form-camp input[type="number"],
+    .form-camp select,
+    .form-camp textarea {
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #94a3b8;
+        font-size: 0.95rem;
+    }
+    .cnp-linie {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .cnp-linie input {
+        flex: 1;
+    }
+    .cnp-contor {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #0369a1;
+        background-color: #e0f2fe;
+        padding: 5px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+    .cnp-contor.complet {
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+    .help-text {
+        font-size: 0.8rem;
+        color: #475569;
+    }
+    .eroare-camp {
+        color: #dc2626;
+        font-size: 0.84rem;
+        font-weight: 600;
+        margin: 2px 0 0 0;
+    }
+    .imagini-bloc {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        border: 1px dashed #64748b;
+        border-radius: 8px;
+        background-color: #f1f5f9;
+    }
+    .ascuns {
+        display: none;
+    }
+    .mesaj-max-imagini {
+        color: #0369a1;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+    .gdpr-linie {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        background-color: #e0f2fe;
+        border-radius: 8px;
+    }
+    .gdpr-linie label {
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .contact-actiuni {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    .btn-submit {
+        background-color: #0284c7;
+        color: #ffffff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .btn-submit:disabled {
+        background-color: #94a3b8;
+        cursor: not-allowed;
+    }
+    .btn-reset {
+        background-color: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+</style>
+
+<div class="contact-container"
+     id="contact-root"
+     data-departament-selectat="{{ form.departament.value|default:'neselectat' }}">
+    <h1>Contact</h1>
+    <p>Trimite-ne un mesaj alegând tipul solicitării și departamentul potrivit.</p>
+
+    <form method="post" enctype="multipart/form-data" class="contact-form" id="contact-form" novalidate>
+        {% csrf_token %}
+
+        {% for hidden in form.hidden_fields %}
+            {{ hidden }}
+            {% for err in hidden.errors %}
+                <p class="eroare-camp">{{ err }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {% for err in form.non_field_errors %}
+            <p class="eroare-camp">{{ err }}</p>
+        {% endfor %}
+
+        <div class="form-row-2">
+            <div class="form-camp">
+                {{ form.nume.label_tag }}
+                {{ form.nume }}
+                {% for err in form.nume.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+            <div class="form-camp">
+                {{ form.prenume.label_tag }}
+                {{ form.prenume }}
+                <span class="help-text">{{ form.prenume.help_text }}</span>
+                {% for err in form.prenume.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+        </div>
+
+        <div class="form-camp">
+            {{ form.cnp.label_tag }}
+            <div class="cnp-linie">
+                {{ form.cnp }}
+                <span id="cnp-contor" class="cnp-contor">0 / 13 cifre</span>
+            </div>
+            {% for err in form.cnp.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-camp">
+            {{ form.data_nasterii.label_tag }}
+            {{ form.data_nasterii }}
+            {% for err in form.data_nasterii.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-row-2">
+            <div class="form-camp">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {% for err in form.email.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+            <div class="form-camp">
+                {{ form.confirmare_email.label_tag }}
+                {{ form.confirmare_email }}
+                {% for err in form.confirmare_email.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+        </div>
+
+        <div class="form-camp">
+            {{ form.telefon.label_tag }}
+            {{ form.telefon }}
+            <span class="help-text">{{ form.telefon.help_text }}</span>
+            {% for err in form.telefon.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-camp">
+            {{ form.tip_mesaj.label_tag }}
+            {{ form.tip_mesaj }}
+            {% for err in form.tip_mesaj.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-camp">
+            {{ form.departament.label_tag }}
+            {{ form.departament }}
+            {% for err in form.departament.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-camp">
+            {{ form.subiect.label_tag }}
+            {{ form.subiect }}
+            {% for err in form.subiect.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-camp">
+            {{ form.minim_zile_asteptare.label_tag }}
+            {{ form.minim_zile_asteptare }}
+            {% for err in form.minim_zile_asteptare.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="form-camp">
+            {{ form.mesaj.label_tag }}
+            {{ form.mesaj }}
+            {% for err in form.mesaj.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+        </div>
+
+        <div class="imagini-bloc">
+            <strong>Imagini asociate (maxim 3)</strong>
+            <div class="form-camp" id="wrap-imagine-1">
+                {{ form.imagine_1.label_tag }}
+                {{ form.imagine_1 }}
+                {% for err in form.imagine_1.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+            <div class="form-camp ascuns" id="wrap-imagine-2">
+                {{ form.imagine_2.label_tag }}
+                {{ form.imagine_2 }}
+                {% for err in form.imagine_2.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+            <div class="form-camp ascuns" id="wrap-imagine-3">
+                {{ form.imagine_3.label_tag }}
+                {{ form.imagine_3 }}
+                {% for err in form.imagine_3.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+            </div>
+            <p class="mesaj-max-imagini ascuns" id="mesaj-max-imagini">
+                Ai atins numărul maxim de imagini atașate (3).
+            </p>
+        </div>
+
+        <div class="gdpr-linie">
+            {{ form.acord_gdpr }}
+            {{ form.acord_gdpr.label_tag }}
+        </div>
+        {% for err in form.acord_gdpr.errors %}<p class="eroare-camp">{{ err }}</p>{% endfor %}
+
+        <div class="contact-actiuni">
+            <button type="submit" id="btn-submit" class="btn-submit" disabled>Trimite mesajul</button>
+            <button type="reset" class="btn-reset">Resetează</button>
+        </div>
+    </form>
+</div>
+
+{{ mapare_departamente|json_script:"mapare-departamente" }}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form');
+    const root = document.getElementById('contact-root');
+    const mapare = JSON.parse(document.getElementById('mapare-departamente').textContent);
+
+    const tipSelect = document.getElementById('id_tip_mesaj');
+    const depSelect = document.getElementById('id_departament');
+    const cnpInput = document.getElementById('id_cnp');
+    const cnpContor = document.getElementById('cnp-contor');
+    const gdprCheck = document.getElementById('id_acord_gdpr');
+    const btnSubmit = document.getElementById('btn-submit');
+
+    const img1 = document.getElementById('id_imagine_1');
+    const img2 = document.getElementById('id_imagine_2');
+    const img3 = document.getElementById('id_imagine_3');
+    const wrap2 = document.getElementById('wrap-imagine-2');
+    const wrap3 = document.getElementById('wrap-imagine-3');
+    const msgMaxImg = document.getElementById('mesaj-max-imagini');
+
+    function actualizeazaDepartamente(valoareSelectata) {
+        const tipCod = tipSelect.value;
+        depSelect.innerHTML = '';
+
+        const optDefault = document.createElement('option');
+        optDefault.value = 'neselectat';
+        optDefault.textContent = 'Neselectat';
+        depSelect.appendChild(optDefault);
+
+        const lista = mapare[tipCod] || [];
+        lista.forEach((dep) => {
+            const opt = document.createElement('option');
+            opt.value = dep.slug;
+            opt.textContent = dep.nume;
+            depSelect.appendChild(opt);
+        });
+
+        if (valoareSelectata && Array.from(depSelect.options).some((o) => o.value === valoareSelectata)) {
+            depSelect.value = valoareSelectata;
+        } else {
+            depSelect.value = 'neselectat';
+        }
+    }
+
+    function actualizeazaContorCnp() {
+        const cifre = (cnpInput.value || '').replace(/\D/g, '').length;
+        cnpContor.textContent = `${cifre} / 13 cifre`;
+        cnpContor.classList.toggle('complet', cifre === 13);
+    }
+
+    function actualizeazaImagini() {
+        const are1 = img1.files && img1.files.length > 0;
+        const are2 = img2.files && img2.files.length > 0;
+        const are3 = img3.files && img3.files.length > 0;
+
+        wrap2.classList.toggle('ascuns', !are1);
+        wrap3.classList.toggle('ascuns', !(are1 && are2));
+        msgMaxImg.classList.toggle('ascuns', !(are1 && are2 && are3));
+    }
+
+    function actualizeazaGdpr() {
+        btnSubmit.disabled = !gdprCheck.checked;
+    }
+
+    tipSelect.addEventListener('change', () => actualizeazaDepartamente('neselectat'));
+    cnpInput.addEventListener('input', actualizeazaContorCnp);
+    gdprCheck.addEventListener('change', actualizeazaGdpr);
+    [img1, img2, img3].forEach((inp) => inp.addEventListener('change', actualizeazaImagini));
+
+    form.addEventListener('reset', () => {
+        setTimeout(() => {
+            actualizeazaDepartamente('neselectat');
+            actualizeazaContorCnp();
+            actualizeazaImagini();
+            actualizeazaGdpr();
+        }, 0);
+    });
+
+    // initializare la incarcare
+    actualizeazaDepartamente(root.dataset.departamentSelectat);
+    actualizeazaContorCnp();
+    actualizeazaImagini();
+    actualizeazaGdpr();
+});
+</script>
+{% endblock %}

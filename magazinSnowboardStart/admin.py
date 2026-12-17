@@ -116,3 +116,12 @@ admin.site.site_title = 'Administrare Magazin Snowboard'
 admin.site.site_header = 'Panou Administrare — Magazin Snowboard'
 admin.site.index_title = 'Gestionare date magazin'
 admin.site.site_url = '/magazinSnowboardStart/'
+
+
+
+
+from .models import Departament, TipMesaj, TipMesajDepartament
+
+admin.site.register(Departament)
+admin.site.register(TipMesaj)
+admin.site.register(TipMesajDepartament)

@@ -1,0 +1,242 @@
+{% extends 'magazinSnowboardStart/baza.html' %}
+
+{% block content %}
+<style>
+    .mesaje-filtru-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        margin: 16px 0 24px 0;
+        padding: 16px;
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+    }
+    .mf-camp {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .mf-camp label {
+        font-weight: 600;
+        font-size: 0.88rem;
+    }
+    .mf-camp select,
+    .mf-camp input {
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid #94a3b8;
+    }
+    .mf-camp input {
+        width: 110px;
+    }
+    .mf-btn {
+        background-color: #0284c7;
+        color: #ffffff;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .mf-reset {
+        color: #0369a1;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 10px;
+    }
+    .mesaje-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .mesaj-card {
+        background-color: #ffffff;
+        color: #0f172a;
+        border: 2px solid #cbd5e1;
+        border-left-width: 8px;
+        border-radius: 10px;
+        padding: 18px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .mesaj-card.tip-reclamatie {
+        background-color: #fff7ed;
+        border-left-color: #ea580c;
+    }
+    .mesaj-card.tip-intrebare {
+        background-color: #f0f9ff;
+        border-left-color: #0284c7;
+    }
+    .mesaj-card.tip-review {
+        background-color: #f0fdf4;
+        border-left-color: #16a34a;
+    }
+    .mesaj-card.tip-cerere {
+        background-color: #faf5ff;
+        border-left-color: #9333ea;
+    }
+    .mesaj-card.tip-programare {
+        background-color: #fefce8;
+        border-left-color: #ca8a04;
+    }
+    .mesaj-card.tip-altele {
+        background-color: #f8fafc;
+        border-left-color: #64748b;
+    }
+    .mesaj-card.urgent {
+        border: 3px solid #dc2626;
+        border-left-width: 10px;
+        box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+    }
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .card-badges {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .card-badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+    }
+    .card-badge-reclamatie { background-color: #ea580c; }
+    .card-badge-intrebare { background-color: #0284c7; }
+    .card-badge-review { background-color: #16a34a; }
+    .card-badge-cerere { background-color: #9333ea; }
+    .card-badge-programare { background-color: #a16207; }
+    .card-badge-altele { background-color: #475569; }
+    .card-badge-urgent { background-color: #dc2626; }
+    .card-fisier {
+        font-family: Consolas, monospace;
+        font-size: 0.84rem;
+        color: #475569;
+    }
+    .card-tabel {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .card-tabel th,
+    .card-tabel td {
+        text-align: left;
+        vertical-align: top;
+        padding: 7px 10px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        font-size: 0.93rem;
+    }
+    .card-tabel th {
+        width: 210px;
+        font-weight: 700;
+        color: #334155;
+        word-break: break-word;
+    }
+    .card-tabel td {
+        word-break: break-word;
+    }
+    .card-tabel td p {
+        margin: 0 0 6px 0;
+    }
+    .card-tabel td p:last-child {
+        margin-bottom: 0;
+    }
+    .atasament-preview {
+        display: block;
+        margin-top: 6px;
+        max-width: 220px;
+        max-height: 160px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        object-fit: cover;
+    }
+</style>
+
+<h1>Mesaje primite</h1>
+<p>Filtrează mesajele nerezolvate după departament și dată (doar an, an + lună, sau an + lună + zi).</p>
+
+<form method="get" action="{% url 'mesaje' %}" class="mesajes-filtru-form mesaje-filtru-form">
+    <div class="mf-camp">
+        <label for="id_dep">Departament</label>
+        <select name="departament" id="id_dep">
+            <option value="">Alege departamentul...</option>
+            {% for dep in departamente %}
+                <option value="{{ dep.slug }}" {% if dep.slug == departament_selectat %}selected{% endif %}>
+                    {{ dep.nume }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mf-camp">
+        <label for="id_an">An</label>
+        <input type="number" name="an" id="id_an" placeholder="Ex: 2026" value="{{ an }}">
+    </div>
+
+    <div class="mf-camp">
+        <label for="id_luna">Lună (1–12)</label>
+        <input type="number" name="luna" id="id_luna" min="1" max="12" placeholder="Ex: 12" value="{{ luna }}">
+    </div>
+
+    <div class="mf-camp">
+        <label for="id_zi">Zi (1–31)</label>
+        <input type="number" name="zi" id="id_zi" min="1" max="31" placeholder="Ex: 17" value="{{ zi }}">
+    </div>
+
+    <button type="submit" class="mf-btn">Afișează</button>
+    <a href="{% url 'mesaje' %}" class="mf-reset">Resetează</a>
+</form>
+
+{% if mesaje_lista %}
+    <div class="mesaje-lista">
+        {% for msg in mesaje_lista %}
+            <article class="mesaj-card tip-{{ msg.tip_clasa }} {% if msg.urgent %}urgent{% endif %}">
+                <div class="card-header">
+                    <div class="card-badges">
+                        <span class="card-badge card-badge-{{ msg.tip_clasa }}">{{ msg.tip_nume }}</span>
+                        {% if msg.urgent %}
+                            <span class="card-badge card-badge-urgent">URGENT</span>
+                        {% endif %}
+                    </div>
+                    <span class="card-fisier">{{ msg.nume_fisier }}</span>
+                </div>
+
+                <table class="card-tabel">
+                    <tbody>
+                        {% for item in msg.campuri %}
+                            <tr>
+                                <th>{{ item.cheie }}</th>
+                                <td>
+                                    {% if item.tip == 'html' %}
+                                        {{ item.valoare|safe }}
+                                    {% elif item.tip == 'imagine' %}
+                                        <a href="{{ item.valoare }}" target="_blank">{{ item.valoare }}</a>
+                                        <img src="{{ item.valoare }}" alt="{{ item.cheie }}" class="atasament-preview">
+                                    {% elif item.tip == 'gol' %}
+                                        <em>{{ item.valoare }}</em>
+                                    {% else %}
+                                        {{ item.valoare }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </article>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,119 @@
+.mesaje-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 960px;
+    margin: 16px auto;
+    padding: 0 12px;
+}
+
+.mesaj-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    position: relative;
+}
+
+.mesaj-corp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mesaj-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.mesaj-inchide {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+.mesaj-inchide:hover {
+    opacity: 1;
+}
+
+.mesaj-debug {
+    background: #111827;
+    color: #93c5fd;
+    border: 1px dashed #60a5fa;
+    border-left: 6px solid #3b82f6;
+    font-family: Consolas, monospace;
+}
+
+.mesaj-debug .mesaj-badge {
+    background: #1e3a8a;
+    color: #dbeafe;
+}
+
+.mesaj-info {
+    background: linear-gradient(90deg, #e0f2fe, #f0f9ff);
+    color: #0c4a6e;
+    border: 1px solid #38bdf8;
+    border-left: 6px solid #0284c7;
+    border-radius: 4px 18px 18px 4px;
+}
+
+.mesaj-info .mesaj-badge {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.mesaj-success {
+    background: linear-gradient(90deg, #064e3b, #047857);
+    color: #ecfdf5;
+    border: 2px solid #34d399;
+    border-radius: 999px;
+    padding-left: 22px;
+}
+
+.mesaj-success .mesaj-badge {
+    background: #a7f3d0;
+    color: #064e3b;
+}
+
+.mesaj-warning {
+    background: repeating-linear-gradient(
+        -45deg,
+        #fef3c7,
+        #fef3c7 12px,
+        #fde68a 12px,
+        #fde68a 24px
+    );
+    color: #78350f;
+    border: 2px solid #d97706;
+    border-bottom: 5px solid #b45309;
+}
+
+.mesaj-warning .mesaj-badge {
+    background: #b45309;
+    color: #fffbeb;
+}
+
+.mesaj-error {
+    background: #450a0a;
+    color: #fee2e2;
+    border: 2px solid #ef4444;
+    border-right: 8px solid #dc2626;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.mesaj-error .mesaj-badge {
+    background: #ef4444;
+    color: #ffffff;
+}

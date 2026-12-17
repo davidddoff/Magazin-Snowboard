@@ -175,3 +175,62 @@ class Produs(models.Model):
 
     def __str__(self):
         return f"{self.nume} - {self.pret} RON"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Departament(models.Model):
+    nume = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=100, unique=True)
+
+    class Meta:
+        verbose_name_plural = 'Departamente'
+        ordering = ['nume']
+
+    def __str__(self):
+        return self.nume
+
+
+class TipMesaj(models.Model):
+    cod = models.CharField(max_length=30, unique=True)
+    nume = models.CharField(max_length=50)
+    minim_zile = models.PositiveIntegerField(default=2)
+    departamente = models.ManyToManyField(
+        Departament,
+        through='TipMesajDepartament',
+        related_name='tipuri_mesaj',
+    )
+
+    class Meta:
+        verbose_name = 'Tip mesaj'
+        verbose_name_plural = 'Tipuri mesaj'
+        ordering = ['nume']
+
+    def __str__(self):
+        return self.nume
+
+
+class TipMesajDepartament(models.Model):
+    tip_mesaj = models.ForeignKey(TipMesaj, on_delete=models.CASCADE)
+    departament = models.ForeignKey(Departament, on_delete=models.CASCADE)
+
+    class Meta:
+        verbose_name = 'Asociere tip mesaj - departament'
+        verbose_name_plural = 'Asocieri tip mesaj - departament'
+        unique_together = ('tip_mesaj', 'departament')
+
+    def __str__(self):
+        return f'{self.tip_mesaj} -> {self.departament}'
